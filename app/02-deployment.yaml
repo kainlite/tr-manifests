@@ -55,7 +55,7 @@ spec:
             name: tr-secret-key-config
         - secretRef:
             name: tr-linkedin-config
-        image: ghcr.io/kainlite/tr:2d439db5c319373271dd09ed1ea13fa1e2ab4d28
+        image: ghcr.io/kainlite/tr:821fd60700cff36df37cf77a10c9799bbd4ac720
         imagePullPolicy: Always
         lifecycle:
           postStart:
