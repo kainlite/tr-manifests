@@ -35,7 +35,7 @@ spec:
       - name: regcred
       containers:
         - name: postgres
-          image: postgres:14.5 
+          image: postgres:14.25-bookworm
           imagePullPolicy: "IfNotPresent"
           ports:
             - containerPort: 5432  
