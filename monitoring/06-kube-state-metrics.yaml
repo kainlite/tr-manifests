@@ -70,8 +70,6 @@ rules:
     resources:
       - mutatingwebhookconfigurations
       - validatingwebhookconfigurations
-      - mutatingadmissionpolicies
-      - mutatingadmissionpolicybindings
       - validatingadmissionpolicies
       - validatingadmissionpolicybindings
     verbs: ["list", "watch"]
@@ -126,6 +124,10 @@ spec:
       containers:
         - name: kube-state-metrics
           image: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0
+          args:
+            # The defaults without mutatingadmissionpolicies and their bindings:
+            # the API server serves those as v1 only from Kubernetes 1.36.
+            - --resources=certificatesigningrequests,configmaps,cronjobs,daemonsets,deployments,endpointslices,horizontalpodautoscalers,ingresses,jobs,leases,limitranges,mutatingwebhookconfigurations,namespaces,networkpolicies,nodes,persistentvolumeclaims,persistentvolumes,poddisruptionbudgets,pods,replicasets,replicationcontrollers,resourcequotas,secrets,services,statefulsets,storageclasses,validatingadmissionpolicies,validatingadmissionpolicybindings,validatingwebhookconfigurations,volumeattachments
           ports:
             - containerPort: 8080
               name: http-metrics
