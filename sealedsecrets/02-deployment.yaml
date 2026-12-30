@@ -29,7 +29,7 @@ spec:
         command:
         - controller
         env: []
-        image: docker.io/bitnami/sealed-secrets-controller:0.33.1
+        image: docker.io/bitnami/sealed-secrets-controller:0.41.2
         imagePullPolicy: IfNotPresent
         livenessProbe:
           httpGet:
